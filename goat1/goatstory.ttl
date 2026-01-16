@@ -1,0 +1,35 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <https://schema.org/> .
+@prefix ex: <http://example.org/seguin/> .
+
+# 1. 스갱 아저씨 (Monsieur Seguin)
+ex:Seguin a foaf:Person ;
+    foaf:name "스갱 아저씨" ;
+    schema:owns ex:Blanquette ;
+    dc:description "염소들이 산으로 도망쳐 늑대에게 먹히는 불운을 겪는 염소 주인" .
+
+# 2. 염소 블랑케트 (Blanquette)
+ex:Blanquette a ex:Goat ;
+    foaf:name "블랑케트" ;
+    ex:character "자유를 갈망함", "용기 있음" ;
+    schema:location ex:Mountain ;
+    ex:foughtWith ex:Wolf ;
+    dc:description "스갱 아저씨의 일곱 번째 염소로, 흰 털을 가진 아름다운 염소" .
+
+# 3. 늑대 (The Wolf)
+ex:Wolf a ex:Animal ;
+    foaf:name "늑대" ;
+    ex:livesIn ex:Mountain ;
+    ex:enemyOf ex:Blanquette ;
+    dc:description "산속에 살며 밤새 블랑케트와 싸워 결국 승리한 포식자" .
+
+# 4. 장소: 산 (The Mountain)
+ex:Mountain a schema:Place ;
+    schema:name "루베롱 산" ;
+    dc:description "블랑케트가 갈망하던 자유의 공간이자 위험이 도사리는 곳" .
+
+# 5. 관계 및 사건 설정
+ex:Blanquette ex:escapedFrom ex:Seguin .
+ex:Blanquette ex:admired ex:Mountain .
+ex:Wolf ex:ate ex:Blanquette .

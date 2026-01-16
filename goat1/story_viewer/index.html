@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아기 염소 블랑케트의 RDF 이야기 지도</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <header class="hero-header">
+            <h1>🕸️ 김성덕 선생님과 함께하는<br>아기 염소 블랑케트의 이야기 지도 🐐</h1>
+            <p class="subtitle">김성덕 선생님이 들려주는 동그라미와 화살표 이야기! (RDF 그래프)</p>
+            <div class="legend">
+                <span class="legend-item" style="background: #FFD700; border: 2px solid #FFA500;">🧔 사람/주인</span>
+                <span class="legend-item" style="background: #FFF; border: 2px solid #333;">🐐 염소</span>
+                <span class="legend-item" style="background: #555; border: 2px solid #000; color: white;">🐺 늑대</span>
+                <span class="legend-item" style="background: #4ECDC4; border: 2px solid #2980b9;">⛰️ 장소</span>
+                <span class="legend-item" style="background: #FF9ff3; border: 2px solid #f368e0;">📝 특징/설명</span>
+            </div>
+        </header>
+
+        <main>
+            <div id="mynetwork"></div>
+        </main>
+
+        <section class="chat-section">
+            <h2 class="section-title">🤖 블랑케트 봇에게 물어봐!</h2>
+            <div class="chat-container">
+                <div class="chat-window" id="chat-window">
+                    <div class="chat-message bot-message">
+                        안녕! 나는 블랑케트 봇이야. <br>
+                        "스갱 아저씨는 누구야?" 또는 "왜 블랑케트는 도망쳤어?" 같은 걸 물어봐 줘!
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="user-input" placeholder="궁금한 것을 물어보세요..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">물어보기</button>
+                </div>
+                <div class="suggested-questions">
+                    <button onclick="askQuestion('스갱 아저씨가 누구야?')">스갱 아저씨가 누구야?</button>
+                    <button onclick="askQuestion('블랑케트는 왜 도망쳤어?')">블랑케트는 왜 도망쳤어?</button>
+                    <button onclick="askQuestion('늑대는 어떤 성격이야?')">늑대는 어떤 성격이야?</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>화살표 위에 있는 글씨를 읽으면 어떤 관계인지 알 수 있어요! 궁금한 건 봇에게 물어보세요. (Created by 김성덕)</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
